@@ -10,6 +10,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import kotlinx.collections.immutable.PersistentList
 import lt.roadweather.domain.model.Station
+import lt.roadweather.ui.common.stationNameText
 
 /**
  * Renders one map pin per station.
@@ -39,7 +40,7 @@ fun StationMarkers(
                 state = markerState,
                 // Shown by the Maps accessibility layer and on long press; the
                 // detail sheet is the real presentation.
-                title = station.name,
+                title = stationNameText(station),
                 icon = icons[station.markerCategory()],
                 onClick = {
                     onStationClick(station)

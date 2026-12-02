@@ -17,7 +17,12 @@ import androidx.compose.runtime.Immutable
 @Immutable
 data class Station(
     val id: String,
-    val name: String,
+    /**
+     * The feed's own label, or `null` when it reports none. A display name is
+     * composed in the UI layer (`stationNameText`) rather than here, so that
+     * the fallback can be built from string resources instead of literals.
+     */
+    val name: String?,
     val latitude: Double,
     val longitude: Double,
     val roadCode: String?,

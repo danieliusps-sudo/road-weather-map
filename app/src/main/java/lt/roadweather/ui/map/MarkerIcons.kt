@@ -9,12 +9,6 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import lt.roadweather.R
 import lt.roadweather.domain.model.RoadSurface
 import lt.roadweather.domain.model.Station
-import lt.roadweather.ui.theme.SurfaceDamp
-import lt.roadweather.ui.theme.SurfaceDry
-import lt.roadweather.ui.theme.SurfaceIce
-import lt.roadweather.ui.theme.SurfaceSnow
-import lt.roadweather.ui.theme.SurfaceUnknown
-import lt.roadweather.ui.theme.SurfaceWet
 
 /**
  * Visual grouping for markers, ordered by how much a driver should care.
@@ -24,17 +18,30 @@ import lt.roadweather.ui.theme.SurfaceWet
  */
 enum class StationMarkerCategory(
     val hue: Float,
-    val legendColor: Color,
     @StringRes val labelRes: Int,
 ) {
-    WARNING(BitmapDescriptorFactory.HUE_RED, SurfaceIce, R.string.legend_warning),
-    ICE(BitmapDescriptorFactory.HUE_VIOLET, SurfaceIce, R.string.surface_ice),
-    SNOW(BitmapDescriptorFactory.HUE_AZURE, SurfaceSnow, R.string.surface_snow),
-    WET(BitmapDescriptorFactory.HUE_BLUE, SurfaceWet, R.string.surface_wet),
-    DAMP(BitmapDescriptorFactory.HUE_CYAN, SurfaceDamp, R.string.surface_damp),
-    DRY(BitmapDescriptorFactory.HUE_GREEN, SurfaceDry, R.string.surface_dry),
-    UNKNOWN(BitmapDescriptorFactory.HUE_ORANGE, SurfaceUnknown, R.string.value_unknown),
+    WARNING(BitmapDescriptorFactory.HUE_RED, R.string.legend_warning),
+    ICE(BitmapDescriptorFactory.HUE_VIOLET, R.string.surface_ice),
+    SNOW(BitmapDescriptorFactory.HUE_AZURE, R.string.surface_snow),
+    WET(BitmapDescriptorFactory.HUE_BLUE, R.string.surface_wet),
+    DAMP(BitmapDescriptorFactory.HUE_CYAN, R.string.surface_damp),
+    DRY(BitmapDescriptorFactory.HUE_GREEN, R.string.surface_dry),
+    UNKNOWN(BitmapDescriptorFactory.HUE_ORANGE, R.string.value_unknown),
+    ;
+
+    /**
+     * Swatch shown in the legend, derived from [hue] rather than picked from a
+     * second palette: a hand-written colour drifts from the hue the Maps SDK
+     * actually paints the pin, and a legend that disagrees with the map is
+     * worse than none -- it previously showed ICE in WARNING's red.
+     */
+    val legendColor: Color
+        get() = Color.hsv(hue, LEGEND_SATURATION, LEGEND_VALUE)
 }
+
+/** Matches the saturation and depth of the Maps SDK's default pin artwork. */
+private const val LEGEND_SATURATION = 0.85f
+private const val LEGEND_VALUE = 0.8f
 
 fun Station.markerCategory(): StationMarkerCategory = when {
     hasWarnings -> StationMarkerCategory.WARNING

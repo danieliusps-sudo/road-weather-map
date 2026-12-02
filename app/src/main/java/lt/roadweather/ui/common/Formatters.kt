@@ -61,6 +61,18 @@ fun roadPositionText(station: Station): String? {
 }
 
 /**
+ * Heading for a station, used on the marker and in the detail sheet.
+ *
+ * Composed here rather than in the mapper: when the feed supplies no label the
+ * fallback has to be built from `format_road_position`, so that the road/km
+ * wording and its order follow the interface language instead of a Kotlin
+ * literal. The bare id is the last resort and always exists.
+ */
+@Composable
+fun stationNameText(station: Station): String =
+    station.name ?: roadPositionText(station) ?: station.id
+
+/**
  * Prefers the epoch timestamp, which can be rendered in the user's language and
  * time zone; falls back to the feed's own pre-formatted string when absent.
  */

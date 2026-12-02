@@ -35,6 +35,7 @@ import lt.roadweather.ui.common.precipitationAmountText
 import lt.roadweather.ui.common.precipitationText
 import lt.roadweather.ui.common.roadPositionText
 import lt.roadweather.ui.common.roadSurfaceText
+import lt.roadweather.ui.common.stationNameText
 import lt.roadweather.ui.common.temperatureText
 import lt.roadweather.ui.common.visibilityText
 import lt.roadweather.ui.common.warningText
@@ -69,7 +70,7 @@ fun StationDetailSheet(
                 .padding(bottom = 24.dp),
         ) {
             Text(
-                text = station.name,
+                text = stationNameText(station),
                 style = MaterialTheme.typography.titleLarge,
             )
 

@@ -46,7 +46,7 @@ class StationMapper @Inject constructor() {
 
         return Station(
             id = id,
-            name = stationName(dto, roadCode, kilometer, id),
+            name = dto.name.blankToNull(),
             latitude = latitude,
             longitude = longitude,
             roadCode = roadCode,
@@ -70,25 +70,6 @@ class StationMapper @Inject constructor() {
             warnings = dto.warnings.mapNotNull(::mapWarning),
         )
     }
-
-    /**
-     * Station labels are shown on markers, so an empty one would render a blank
-     * row. Falls back through road position to the bare id, which always exists.
-     */
-    private fun stationName(
-        dto: StationConditionsDto,
-        roadCode: String?,
-        kilometer: Double?,
-        id: String,
-    ): String {
-        dto.name.blankToNull()?.let { return it }
-        if (roadCode != null && kilometer != null) return "$roadCode ${formatKm(kilometer)}"
-        roadCode?.let { return it }
-        return id
-    }
-
-    private fun formatKm(kilometer: Double): String =
-        if (kilometer % 1.0 == 0.0) "${kilometer.toInt()} km" else "$kilometer km"
 
     /**
      * A warning with neither a code nor a label carries no information and is

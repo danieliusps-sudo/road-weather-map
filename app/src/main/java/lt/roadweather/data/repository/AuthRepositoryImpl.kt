@@ -86,7 +86,9 @@ class AuthRepositoryImpl @Inject constructor(
      * the dependency list shorter; the whole bridge is these few lines.
      */
     private suspend fun <T> FirebaseAuth.awaitAuthTask(start: FirebaseAuth.() -> Task<T>) {
-        suspendCancellableCoroutine { continuation ->
+        // The type argument is explicit on purpose: in statement position there
+        // is no expected type to infer it from, and the result is discarded.
+        suspendCancellableCoroutine<Unit> { continuation ->
             start().addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     continuation.resume(Unit)

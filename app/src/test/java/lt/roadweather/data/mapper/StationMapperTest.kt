@@ -148,8 +148,12 @@ class StationMapperTest {
     }
 
     @Test
-    fun `blank station name falls back to the road position`() {
-        assertEquals("A11 12 km", station("900").name)
+    fun `blank station name stays null for the UI to localise`() {
+        // The fallback label is composed from string resources in the UI layer
+        // (stationNameText), so the mapper must not invent one here.
+        assertNull(station("900").name)
+        assertEquals("A11", station("900").roadCode)
+        assertEquals(12.0, station("900").kilometer!!, TOLERANCE)
     }
 
     @Test
