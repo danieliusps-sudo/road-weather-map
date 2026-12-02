@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Authoritative English strings.
+
+    Every user-visible string in the app lives here; nothing is built from
+    literals in Kotlin. Values the API reports in Lithuanian (road surface
+    state, precipitation type, warning names) are normalised to enums in the
+    data layer and rendered through these labels, so the interface language
+    never depends on the server's language.
+
+    Units are positional templates rather than concatenations, so a translation
+    can place the unit wherever that language requires.
+-->
+<resources>
+
+    <string name="app_name">Road Weather Map</string>
+
+    <!-- Screen titles -->
+    <string name="map_title">Road weather</string>
+    <string name="login_title">Sign in</string>
+    <string name="login_subtitle">Sign in to see live road weather station data.</string>
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Register to get access to the station data.</string>
+    <string name="settings_title">Settings</string>
+
+    <!-- Actions -->
+    <string name="action_sign_in">Sign in</string>
+    <string name="action_register">Register</string>
+    <string name="action_go_to_register">No account yet? Register</string>
+    <string name="action_go_to_login">Already have an account? Sign in</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_filter">Filters</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_show_password">Show password</string>
+    <string name="action_hide_password">Hide password</string>
+    <string name="action_apply_filters">Apply</string>
+    <string name="action_reset_filters">Reset</string>
+    <string name="action_clear_all_filters">Clear all</string>
+    <string name="action_remove_filter">Remove filter: %1$s</string>
+
+    <!-- Form fields -->
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+
+    <!-- Errors -->
+    <string name="error_email_required">Enter an email address</string>
+    <string name="error_email_invalid">That email address is not valid</string>
+    <string name="error_password_required">Enter a password</string>
+    <string name="error_password_too_short">The password must be at least 6 characters</string>
+    <string name="error_invalid_credentials">Wrong email or password</string>
+    <string name="error_email_in_use">That email address is already registered</string>
+    <string name="error_firebase_not_configured">Authentication is not configured: google-services.json is missing from the project.</string>
+    <string name="error_auth_unknown">Sign-in failed. Please try again.</string>
+    <string name="error_network">No network connection</string>
+    <string name="error_server">The data service is unavailable right now</string>
+    <string name="error_unexpected_data">The data service returned an unexpected format</string>
+    <string name="error_no_stations">No station data was returned</string>
+    <string name="error_sign_in_required">Sign in to load station data</string>
+
+    <!-- Map -->
+    <string name="map_no_stations_match">No stations match the selected filters</string>
+    <string name="station_observed_at">Measured at %1$s</string>
+
+    <!-- Station detail sections -->
+    <string name="section_warnings">Warnings</string>
+    <string name="section_surface">Road surface</string>
+    <string name="section_air">Air</string>
+    <string name="section_precipitation">Precipitation</string>
+    <string name="section_wind">Wind</string>
+    <string name="section_location">Location</string>
+
+    <!-- Station detail labels -->
+    <string name="label_road_surface">Surface condition</string>
+    <string name="label_surface_temperature">Surface temperature</string>
+    <string name="label_freezing_point">Freezing point</string>
+    <string name="label_friction">Friction coefficient</string>
+    <string name="label_air_temperature">Air temperature</string>
+    <string name="label_dew_point">Dew point</string>
+    <string name="label_visibility">Visibility</string>
+    <string name="label_precipitation_type">Precipitation type</string>
+    <string name="label_precipitation_amount">Precipitation amount</string>
+    <string name="label_wind_average">Average speed</string>
+    <string name="label_wind_gust">Gusts</string>
+    <string name="label_wind_direction">Direction</string>
+    <string name="label_coordinates">Coordinates</string>
+
+    <!-- Road surface states -->
+    <string name="surface_dry">Dry</string>
+    <string name="surface_damp">Damp</string>
+    <string name="surface_wet">Wet</string>
+    <string name="surface_snow">Snow-covered</string>
+    <string name="surface_ice">Icy</string>
+
+    <!-- Precipitation families -->
+    <string name="precipitation_none">No precipitation</string>
+    <string name="precipitation_mist">Mist</string>
+    <string name="precipitation_fog">Fog</string>
+    <string name="precipitation_rain">Rain</string>
+    <string name="precipitation_snow">Snow</string>
+    <string name="precipitation_sleet">Sleet</string>
+    <string name="precipitation_hail">Hail</string>
+    <string name="precipitation_other">Other precipitation</string>
+
+    <!-- Shared placeholders -->
+    <string name="value_unknown">Unknown</string>
+    <string name="value_not_available">—</string>
+
+    <!-- Warning codes. Only codes observed in live responses are translated;
+         anything else falls back to the wording supplied by the feed. -->
+    <string name="warning_kdb_003">Wet road surface</string>
+
+    <!-- Units -->
+    <string name="unit_celsius">%1$s °C</string>
+    <string name="unit_metres_per_second">%1$s m/s</string>
+    <string name="unit_degrees">%1$s°</string>
+    <string name="unit_millimetres">%1$s mm</string>
+    <string name="unit_metres">%1$s m</string>
+    <string name="unit_kilometres">%1$s km</string>
+
+    <!-- Composite formats -->
+    <string name="format_road_position">Road %1$s, km %2$s</string>
+    <string name="format_value_with_detail">%1$s (%2$s)</string>
+    <string name="format_coordinates">%1$s, %2$s</string>
+
+    <!-- Filters -->
+    <string name="filter_title">Filters</string>
+    <string name="filter_showing_count">Showing %1$d of %2$d stations</string>
+    <string name="filter_section_surface">Surface condition</string>
+    <string name="filter_section_temperature">Air temperature</string>
+    <string name="filter_section_road">Road</string>
+    <string name="filter_section_warnings">Warnings</string>
+    <string name="filter_temperature_range">%1$s to %2$s °C</string>
+    <string name="filter_temperature_hint">While a range is set, stations with no air temperature reading are hidden.</string>
+    <string name="filter_warnings_only">Only stations with warnings</string>
+
+    <!-- Map legend -->
+    <string name="legend_title">Marker colours</string>
+    <string name="legend_warning">Warning in force</string>
+
+    <!-- Settings -->
+    <string name="settings_section_language">Language</string>
+    <string name="settings_language_explanation">The selected language applies to the whole app.</string>
+    <string name="language_system_default">System language</string>
+    <!-- Language names stay in their own language on purpose, so they can be
+         recognised by someone who cannot read the current interface language. -->
+    <string name="language_en">English</string>
+    <string name="language_lt">Lietuvių</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_not_signed_in">Not signed in</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_data">Road weather station readings come from the Eismo Info open data service and are updated every few minutes.</string>
+
+    <string name="data_attribution">Data source: Via Lietuva / eismoinfo.lt</string>
+
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        MainActivity extends AppCompatActivity (needed for the per-app locale
+        backport), and AppCompat refuses to start under a non-AppCompat theme.
+        Compose draws the actual UI, so this theme only needs to be a valid
+        AppCompat parent with no decor of its own.
+    -->
+    <style name="Theme.RoadWeatherMap" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

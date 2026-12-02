@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lithuanian translation. Key set must stay identical to values/strings.xml;
+    tools/check_strings.py fails the check if the two drift apart.
+-->
+<resources>
+
+    <string name="app_name">Kelių oro žemėlapis</string>
+
+    <!-- Ekranų antraštės -->
+    <string name="map_title">Kelių oras</string>
+    <string name="login_title">Prisijungimas</string>
+    <string name="login_subtitle">Prisijunkite, kad matytumėte kelių oro stočių duomenis.</string>
+    <string name="register_title">Paskyros kūrimas</string>
+    <string name="register_subtitle">Užsiregistruokite, kad galėtumėte naudotis stočių duomenimis.</string>
+    <string name="settings_title">Nustatymai</string>
+
+    <!-- Veiksmai -->
+    <string name="action_sign_in">Prisijungti</string>
+    <string name="action_register">Registruotis</string>
+    <string name="action_go_to_register">Dar neturite paskyros? Registruokitės</string>
+    <string name="action_go_to_login">Jau turite paskyrą? Prisijunkite</string>
+    <string name="action_sign_out">Atsijungti</string>
+    <string name="action_refresh">Atnaujinti</string>
+    <string name="action_filter">Filtrai</string>
+    <string name="action_settings">Nustatymai</string>
+    <string name="action_back">Atgal</string>
+    <string name="action_dismiss">Užverti</string>
+    <string name="action_show_password">Rodyti slaptažodį</string>
+    <string name="action_hide_password">Slėpti slaptažodį</string>
+    <string name="action_apply_filters">Taikyti</string>
+    <string name="action_reset_filters">Atstatyti</string>
+    <string name="action_clear_all_filters">Išvalyti visus</string>
+    <string name="action_remove_filter">Pašalinti filtrą: %1$s</string>
+
+    <!-- Formos laukai -->
+    <string name="field_email">El. paštas</string>
+    <string name="field_password">Slaptažodis</string>
+
+    <!-- Klaidos -->
+    <string name="error_email_required">Įveskite el. pašto adresą</string>
+    <string name="error_email_invalid">Netinkamas el. pašto adresas</string>
+    <string name="error_password_required">Įveskite slaptažodį</string>
+    <string name="error_password_too_short">Slaptažodį turi sudaryti bent 6 simboliai</string>
+    <string name="error_invalid_credentials">Neteisingas el. paštas arba slaptažodis</string>
+    <string name="error_email_in_use">Šis el. pašto adresas jau užregistruotas</string>
+    <string name="error_firebase_not_configured">Autentifikavimas nesukonfigūruotas: projekte nėra google-services.json failo.</string>
+    <string name="error_auth_unknown">Prisijungti nepavyko. Bandykite dar kartą.</string>
+    <string name="error_network">Nėra interneto ryšio</string>
+    <string name="error_server">Duomenų paslauga šiuo metu neprieinama</string>
+    <string name="error_unexpected_data">Duomenų paslauga grąžino netinkamo formato atsakymą</string>
+    <string name="error_no_stations">Stočių duomenų negauta</string>
+    <string name="error_sign_in_required">Prisijunkite, kad būtų įkelti stočių duomenys</string>
+
+    <!-- Žemėlapis -->
+    <string name="map_no_stations_match">Pagal pasirinktus filtrus stočių nėra</string>
+    <string name="station_observed_at">Išmatuota %1$s</string>
+
+    <!-- Stoties informacijos skyriai -->
+    <string name="section_warnings">Įspėjimai</string>
+    <string name="section_surface">Kelio danga</string>
+    <string name="section_air">Oras</string>
+    <string name="section_precipitation">Krituliai</string>
+    <string name="section_wind">Vėjas</string>
+    <string name="section_location">Vieta</string>
+
+    <!-- Stoties informacijos įrašai -->
+    <string name="label_road_surface">Dangos būklė</string>
+    <string name="label_surface_temperature">Dangos temperatūra</string>
+    <string name="label_freezing_point">Užšalimo taškas</string>
+    <string name="label_friction">Sukibimo koeficientas</string>
+    <string name="label_air_temperature">Oro temperatūra</string>
+    <string name="label_dew_point">Rasos taškas</string>
+    <string name="label_visibility">Matomumas</string>
+    <string name="label_precipitation_type">Kritulių tipas</string>
+    <string name="label_precipitation_amount">Kritulių kiekis</string>
+    <string name="label_wind_average">Vidutinis greitis</string>
+    <string name="label_wind_gust">Gūsiai</string>
+    <string name="label_wind_direction">Kryptis</string>
+    <string name="label_coordinates">Koordinatės</string>
+
+    <!-- Dangos būklė -->
+    <string name="surface_dry">Sausa</string>
+    <string name="surface_damp">Drėgna</string>
+    <string name="surface_wet">Šlapia</string>
+    <string name="surface_snow">Apsnigta</string>
+    <string name="surface_ice">Apledijusi</string>
+
+    <!-- Kritulių tipai -->
+    <string name="precipitation_none">Kritulių nėra</string>
+    <string name="precipitation_mist">Migla</string>
+    <string name="precipitation_fog">Rūkas</string>
+    <string name="precipitation_rain">Lietus</string>
+    <string name="precipitation_snow">Sniegas</string>
+    <string name="precipitation_sleet">Šlapdriba</string>
+    <string name="precipitation_hail">Kruša</string>
+    <string name="precipitation_other">Kiti krituliai</string>
+
+    <!-- Bendri žymenys -->
+    <string name="value_unknown">Nežinoma</string>
+    <string name="value_not_available">—</string>
+
+    <!-- Įspėjimų kodai -->
+    <string name="warning_kdb_003">Šlapia kelio danga</string>
+
+    <!-- Matavimo vienetai -->
+    <string name="unit_celsius">%1$s °C</string>
+    <string name="unit_metres_per_second">%1$s m/s</string>
+    <string name="unit_degrees">%1$s°</string>
+    <string name="unit_millimetres">%1$s mm</string>
+    <string name="unit_metres">%1$s m</string>
+    <string name="unit_kilometres">%1$s km</string>
+
+    <!-- Sudėtiniai formatai -->
+    <string name="format_road_position">Kelias %1$s, %2$s km</string>
+    <string name="format_value_with_detail">%1$s (%2$s)</string>
+    <string name="format_coordinates">%1$s, %2$s</string>
+
+    <!-- Filtrai -->
+    <string name="filter_title">Filtrai</string>
+    <string name="filter_showing_count">Rodoma %1$d iš %2$d stočių</string>
+    <string name="filter_section_surface">Dangos būklė</string>
+    <string name="filter_section_temperature">Oro temperatūra</string>
+    <string name="filter_section_road">Kelias</string>
+    <string name="filter_section_warnings">Įspėjimai</string>
+    <string name="filter_temperature_range">nuo %1$s iki %2$s °C</string>
+    <string name="filter_temperature_hint">Kai nustatytas intervalas, stotys be oro temperatūros duomenų nerodomos.</string>
+    <string name="filter_warnings_only">Tik stotys su įspėjimais</string>
+
+    <!-- Žemėlapio legenda -->
+    <string name="legend_title">Žymeklių spalvos</string>
+    <string name="legend_warning">Veikia įspėjimas</string>
+
+    <!-- Nustatymai -->
+    <string name="settings_section_language">Kalba</string>
+    <string name="settings_language_explanation">Pasirinkta kalba taikoma visai programai.</string>
+    <string name="language_system_default">Sistemos kalba</string>
+    <string name="language_en">English</string>
+    <string name="language_lt">Lietuvių</string>
+    <string name="settings_section_account">Paskyra</string>
+    <string name="settings_signed_in_as">Prisijungta kaip %1$s</string>
+    <string name="settings_not_signed_in">Neprisijungta</string>
+    <string name="settings_section_about">Apie</string>
+    <string name="settings_about_data">Kelių oro stočių rodmenys gaunami iš Eismo Info atvirų duomenų paslaugos ir atnaujinami kas kelias minutes.</string>
+
+    <string name="data_attribution">Duomenų šaltinis: Via Lietuva / eismoinfo.lt</string>
+
+</resources>

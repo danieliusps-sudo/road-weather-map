@@ -1,0 +1,24 @@
+# Secrets -- never commit these
+secrets.properties
+local.properties
+app/google-services.json
+*.jks
+*.keystore
+
+# Gradle / build output
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+local.properties
+
+# OS noise
+.DS_Store
+Thumbs.db
