@@ -2,6 +2,7 @@ package lt.roadweather.ui.map
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import com.google.android.gms.maps.model.BitmapDescriptor
@@ -54,6 +55,19 @@ fun Station.markerCategory(): StationMarkerCategory = when {
 }
 
 /**
+ * Stable wrapper around the icon lookup.
+ *
+ * A bare [Map] is an unstable type to the Compose compiler, which then compares
+ * the parameter by identity and can never skip the composable that receives it
+ * -- so the whole marker loop re-ran on every recomposition of the map screen.
+ * Marking a dedicated holder [Immutable] restores skipping.
+ */
+@Immutable
+class MarkerIcons(private val byCategory: Map<StationMarkerCategory, BitmapDescriptor?>) {
+    operator fun get(category: StationMarkerCategory): BitmapDescriptor? = byCategory[category]
+}
+
+/**
  * Builds one [BitmapDescriptor] per category, once.
  *
  * Creating descriptors inside the marker loop is the usual cause of map jank:
@@ -65,8 +79,10 @@ fun Station.markerCategory(): StationMarkerCategory = when {
  * the unlikely failure path a null icon simply means the Maps default pin.
  */
 @Composable
-fun rememberMarkerIcons(): Map<StationMarkerCategory, BitmapDescriptor?> = remember {
-    StationMarkerCategory.entries.associateWith { category ->
-        runCatching { BitmapDescriptorFactory.defaultMarker(category.hue) }.getOrNull()
-    }
+fun rememberMarkerIcons(): MarkerIcons = remember {
+    MarkerIcons(
+        StationMarkerCategory.entries.associateWith { category ->
+            runCatching { BitmapDescriptorFactory.defaultMarker(category.hue) }.getOrNull()
+        }
+    )
 }

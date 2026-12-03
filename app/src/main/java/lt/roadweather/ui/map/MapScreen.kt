@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Badge
@@ -65,10 +65,11 @@ fun MapScreen(
     val selectedStation = state.selectedStation
     LaunchedEffect(selectedStation?.id) {
         val target = selectedStation ?: return@LaunchedEffect
+        // Only re-centres. The zoom level stays wherever the user left it, so
+        // tapping a marker cannot strand them at a zoom they did not choose.
         cameraPositionState.animate(
-            update = CameraUpdateFactory.newLatLngZoom(
+            update = CameraUpdateFactory.newLatLng(
                 LatLng(target.latitude, target.longitude),
-                STATION_ZOOM,
             ),
         )
     }
@@ -111,7 +112,7 @@ fun MapScreen(
                     }
                     IconButton(onClick = onSignOut) {
                         Icon(
-                            imageVector = Icons.Filled.Logout,
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
                             contentDescription = stringResource(R.string.action_sign_out),
                         )
                     }
@@ -130,7 +131,7 @@ fun MapScreen(
                 properties = remember { MapProperties(mapType = MapType.NORMAL) },
                 uiSettings = remember {
                     MapUiSettings(
-                        zoomControlsEnabled = false,
+                        zoomControlsEnabled = true,
                         // The app requests no location permission: every station
                         // carries its own coordinates, so there is nothing to
                         // gain from the user's position.
@@ -205,4 +206,3 @@ fun MapScreen(
 /** Roughly the geographic centre of Lithuania, with a zoom that frames the country. */
 private val LITHUANIA_CENTRE = LatLng(55.17, 23.88)
 private const val COUNTRY_ZOOM = 6.6f
-private const val STATION_ZOOM = 11f

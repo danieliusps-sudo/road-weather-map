@@ -11,32 +11,30 @@ university lab assignment.
 
 ---
 
-## Build verification status — read this first
+## Build verification status
 
-**The project has never been compiled or run.** It was written in an environment with no
-Android SDK and no network access to Google's Maven repository, so neither `./gradlew
-assembleDebug` nor an emulator run was possible. Expect to fix small things on the first
-build.
-
-What *was* verified:
+**The project builds, its tests pass, and it runs on a device.** It was originally written
+in an environment with no Android SDK and no access to Google's Maven repository, so none of
+that could be checked at the time of writing. It has since been verified on Windows with
+Android Studio.
 
 | Checked | How |
 | --- | --- |
+| Compiles | `assembleDebug` and `assembleRelease` both succeed on AGP 8.7.3 / Kotlin 2.0.21 / JDK 21, with no errors and no warnings |
+| Dependency set resolves | The pinned version matrix resolves, and Hilt's KSP processor generates the full component graph — which only happens if every injected dependency has a binding |
+| Unit tests | `./gradlew test` — 31 tests green across the JSON wire contract, the DTO to domain mapper and the filter predicate |
+| Runs on a device | Installed on an Android emulator (API 37): registration and sign-in through Firebase, a live `200` from the Eismo Info feed, markers drawn from real station data, filtering, the detail sheet and the language switcher all exercised |
 | API response schema | Compared field by field against a live response from the endpoint |
-| JSON wire contract | Unit tests decoding a fixture that reproduces the feed's edge cases |
-| DTO → domain mapping | Unit tests over the same fixture |
-| Filter logic | Unit tests over the pure `FilterState.matches` predicate |
 | Localisation | `python3 tools/check_strings.py` — en/lt key parity, placeholder consistency, no unused and no undeclared string resources, locale list matches shipped translations |
 | XML well-formedness | All resource files and the manifest parse |
 
-What was **not** verified: that the Kotlin compiles, that the dependency set resolves, that
-the Compose layouts render, or anything that needs a device.
+Not yet checked: any API level below 33 (see Known issues), and any physical device — all
+device testing so far has been on an emulator.
 
 Dependency versions are pinned to a combination known to work together rather than to the
-newest releases, because newer ones could not be re-verified from that environment. If
-Android Studio's Upgrade Assistant offers newer versions, accept them **as a complete set**
-(AGP, Kotlin, KSP, Hilt and the Compose compiler are version-locked to each other) rather
-than one line at a time.
+newest releases. If Android Studio's Upgrade Assistant offers newer versions, accept them
+**as a complete set** (AGP, Kotlin, KSP, Hilt and the Compose compiler are version-locked to
+each other) rather than one line at a time.
 
 ---
 
@@ -327,43 +325,43 @@ SDK transitively.
 
 ## Known issues
 
-Found by an independent review of this codebase and left unfixed on purpose — the assignment
-allowed only the two highest-priority fixes. Listed roughly by user impact.
+Found by an independent review of this codebase. The two highest-priority findings were
+fixed at review time; four more were fixed after the first run on a device, once their
+effect could actually be observed. What remains is listed below, roughly by user impact.
 
 1. **The sign-in spinner is effectively invisible.** In `AuthForm`, the
    `CircularProgressIndicator` inside the submit button is drawn in the theme's primary
    colour on top of a primary-coloured button, and is given only a height constraint, so the
    arc is clipped as well. During sign-in the button simply looks inert. A two-line fix
    (`color = MaterialTheme.colorScheme.onPrimary` and `Modifier.size(20.dp)`).
-2. **`StationMarkers` takes an unstable parameter.** Its `icons` argument is a plain `Map`,
-   which Compose treats as unstable, so the ~200-marker loop re-runs on every recomposition
-   of the map screen. Wasted work rather than visible flicker.
-3. **`MapViewModel` recomputes more than it needs to.** `selectedStationId` is one of the
-   `combine` sources, so selecting a station recomputes the filtered list, the available
-   road codes and two list copies. Sub-millisecond at this data size. The
-   `distinctUntilChanged()` on that pipeline is also redundant, since `stateIn` already
-   conflates equal values.
-4. **The station cache is not cleared on sign-out.** A second user signing in within the
+2. **The station cache is not cleared on sign-out.** A second user signing in within the
    60-second refresh window is served the first user's snapshot. The payload is identical
    public data for every user, so this is hygiene rather than a leak.
-5. **Exception handling is narrower than it should be.** `AuthViewModel.submit` catches only
+3. **Exception handling is narrower than it should be.** `AuthViewModel.submit` catches only
    `AuthException`, and the repository's fetch catches only `IOException`, `HttpException`
    and `SerializationException`. Anything else escapes the coroutine and crashes the app,
    leaving the form stuck in its submitting state on the way out.
-6. **The filter sheet is internally inconsistent.** "Reset" applies immediately, while
+4. **The filter sheet is internally inconsistent.** "Reset" applies immediately, while
    "Apply" is the documented commit point for every other control in the sheet.
-7. **Bottom sheets do not animate out.** Both the filter and detail sheets are removed from
+5. **Bottom sheets do not animate out.** Both the filter and detail sheets are removed from
    composition directly, so their exit animations never play.
 
-Two items could not be settled without a device or a compiler:
+One item is still unsettled: whether `AppCompatDelegate.setApplicationLocales` updates the
+JVM default locale on API 26–32. If it does not, `Locale.getDefault()` in `Formatters` would
+keep following the system language, so numbers and dates would be formatted in the system's
+language rather than the chosen app language. Device testing so far has been on API 37 only.
 
-- Whether `AppCompatDelegate.setApplicationLocales` updates the JVM default locale on API
-  26–32. If it does not, `Locale.getDefault()` in `Formatters` would keep following the
-  system language, so numbers and dates would be formatted in the system's language rather
-  than the chosen app language. Needs a check on a pre-33 device.
-- One Kotlin type-inference site in `AuthRepositoryImpl`, where a `suspendCancellableCoroutine`
-  is used in statement position with its result discarded. It has since been given an
-  explicit `<Unit>` type argument as insurance, but this was not confirmed by a compiler.
+### Fixed after first device testing
+
+- Map zoom controls were disabled and tapping a marker forced the camera to zoom 11, which
+  left no way back out to a country view. The controls are enabled and selecting a station
+  now only re-centres.
+- `StationMarkers` took a plain `Map`, an unstable type to the Compose compiler, so the
+  ~200-marker loop re-ran on every recomposition. It now takes an `@Immutable` holder.
+- `MapViewModel` re-filtered every station and rebuilt three lists whenever the selected
+  station changed. Filtering now depends only on the data and the criteria.
+- `Icons.Filled.Logout` replaced with the auto-mirrored variant, and
+  `android:enableOnBackInvokedCallback="true"` added for the predictive-back API.
 
 ---
 

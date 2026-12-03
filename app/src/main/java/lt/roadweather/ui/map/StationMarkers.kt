@@ -3,7 +3,6 @@ package lt.roadweather.ui.map
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.MapsComposeExperimentalApi
 import com.google.maps.android.compose.Marker
@@ -27,7 +26,7 @@ import lt.roadweather.ui.common.stationNameText
 @Composable
 fun StationMarkers(
     stations: PersistentList<Station>,
-    icons: Map<StationMarkerCategory, BitmapDescriptor?>,
+    icons: MarkerIcons,
     onStationClick: (Station) -> Unit,
 ) {
     stations.forEach { station ->
