@@ -22,7 +22,7 @@ Android Studio.
 | --- | --- |
 | Compiles | `assembleDebug` and `assembleRelease` both succeed on AGP 8.7.3 / Kotlin 2.0.21 / JDK 21, with no errors and no warnings |
 | Dependency set resolves | The pinned version matrix resolves, and Hilt's KSP processor generates the full component graph — which only happens if every injected dependency has a binding |
-| Unit tests | `./gradlew test` — 31 tests green across the JSON wire contract, the DTO to domain mapper and the filter predicate |
+| Unit tests | `./gradlew test` — 34 tests green across the JSON wire contract, the DTO to domain mapper and the filter predicate |
 | Runs on a device | Installed on an Android emulator (API 37): registration and sign-in through Firebase, a live `200` from the Eismo Info feed, markers drawn from real station data, filtering, the detail sheet and the language switcher all exercised |
 | API response schema | Compared field by field against a live response from the endpoint |
 | Localisation | `python3 tools/check_strings.py` — en/lt key parity, placeholder consistency, no unused and no undeclared string resources, locale list matches shipped translations |
